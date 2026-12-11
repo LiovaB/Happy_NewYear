@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>С Новым годом! — отдел обучения Яндекс Еда</title>
+  <meta name="description" content="Финальный курс из шести модулей — без тестов, дедлайнов и оценок. Только пожелания." />
+  <link rel="preload" href="assets/hero-4.jpg" as="image" />
+  <link rel="stylesheet" href="assets/fonts.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="viewport">
+    <div class="deck" id="deck">
+
+      <!-- ================= ЭКРАН 1 ================= -->
+      <section class="slide slide--1 is-active" id="screen-1" aria-label="Первый экран: поздравление с Новым годом">
+        <div class="scene scene--1" aria-hidden="true">
+          <div class="hero" id="hero">
+            <div class="hero__art" id="hero-art">
+              <img class="hero__img" src="assets/hero-4.jpg" width="2560" height="1280" alt="" draggable="false" />
+            </div>
+          </div>
+
+          <div class="hero__frost"></div>
+          <div class="hero__veil"></div>
+          <div class="hero__star"></div>
+          <div class="mist"></div>
+
+          <div class="bokeh" id="bokeh-1"></div>
+          <div class="twinkle" id="twinkle-1"></div>
+          <canvas class="snow" id="snow-1"></canvas>
+          <div class="vignette"></div>
+          <div class="grain"></div>
+        </div>
+
+        <div class="content content--1">
+          <div class="text-glow"></div>
+
+          <p class="kicker kicker--1">
+            <span class="kicker__dot"></span>
+            <span>Отдел обучения Яндекс Еда</span>
+          </p>
+
+          <h1 class="title title--1">С Новым годом!</h1>
+
+          <p class="lead lead--1">
+            Коллеги, у каждого из вас за плечами десятки программ, сотни<br />
+            часов контента и тысячи людей, которые чему-то научились<br />
+            именно благодаря вам. В конце года мы решили не отступать<br />
+            от традиций и собрать для вас <strong>финальный курс из шести<br />
+            модулей</strong> — без тестов, дедлайнов и оценок. Только пожелания.<br />
+            Начните с любого — порядок не важен.
+          </p>
+
+          <button class="cta cta--start" id="start" type="button">
+            <span class="cta__label">Начать курс</span>
+            <span class="cta__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="100%" height="100%" fill="none">
+                <path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+          </button>
+        </div>
+
+        <footer class="credits credits--1" aria-label="Сделано с любовью для тех, кто учит">
+          Сделано с
+          <svg class="heart" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true">
+            <path d="M12 21s-7.4-4.7-9.4-9.1C1.1 8.3 3 4.9 6.3 4.3c2-.3 3.9.6 5.7 2.7 1.8-2.1 3.7-3 5.7-2.7 3.3.6 5.2 4 3.7 7.6C19.4 16.3 12 21 12 21Z" fill="currentColor"/>
+          </svg>
+          для тех, кто учит
+        </footer>
+
+        <div class="defrost" aria-hidden="true"></div>
+      </section>
+
+      <!-- ================= ЭКРАН 2 ================= -->
+      <section class="slide slide--2" id="screen-2" aria-label="Второй экран: модули курса и пожелания" aria-hidden="true" inert>
+        <div class="scene scene--2" aria-hidden="true">
+          <div class="course-bg">
+            <img class="course-bg__img" id="course-art" src="assets/hero-4.jpg" width="2560" height="1280" alt="" draggable="false" />
+          </div>
+          <div class="course-frost"></div>
+          <div class="course-veil"></div>
+          <div class="course-glow"></div>
+          <div class="mist mist--course"></div>
+
+          <div class="bokeh" id="bokeh-2"></div>
+          <div class="twinkle" id="twinkle-2"></div>
+          <canvas class="snow" id="snow-2"></canvas>
+          <div class="vignette"></div>
+          <div class="grain"></div>
+        </div>
+
+        <div class="content content--2">
+          <button class="back-link" id="back-home" type="button">
+            <span aria-hidden="true">←</span> На главную
+          </button>
+
+          <p class="kicker kicker--2">
+            <span class="kicker__dot"></span>
+            <span>Отдел обучения Яндекс Еда</span>
+          </p>
+
+          <h2 class="course-title" id="course-heading" tabindex="-1">Модули курса</h2>
+
+          <p class="course-lead">
+            Шесть модулей — шесть пожеланий. Открывайте карточки в&nbsp;любом порядке:
+            каждая — маленький повод улыбнуться и&nbsp;загадать что-то на&nbsp;новый год.
+          </p>
+
+          <div class="progress" id="progress">
+            <div class="progress__top">
+              <span class="progress__label">Прогресс курса</span>
+              <span class="progress__count" id="progress-count" aria-live="polite">0 из 6 модулей</span>
+            </div>
+            <div class="progress__track" id="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" aria-label="Открыто пожеланий">
+              <span class="progress__fill" id="progress-fill"></span>
+            </div>
+            <div class="progress__stars" id="progress-stars" aria-hidden="true">
+              <svg class="progress__star" viewBox="0 0 24 24"><use href="#star"/></svg>
+              <svg class="progress__star" viewBox="0 0 24 24"><use href="#star"/></svg>
+              <svg class="progress__star" viewBox="0 0 24 24"><use href="#star"/></svg>
+              <svg class="progress__star" viewBox="0 0 24 24"><use href="#star"/></svg>
+              <svg class="progress__star" viewBox="0 0 24 24"><use href="#star"/></svg>
+              <svg class="progress__star" viewBox="0 0 24 24"><use href="#star"/></svg>
+            </div>
+          </div>
+
+          <div class="finish" id="finish">
+            <span class="finish__note">Все пожелания открыты</span>
+            <button class="cta cta--finish" id="finish-btn" type="button">
+              Курс пройден — финальное пожелание <span aria-hidden="true">🎄</span>
+            </button>
+          </div>
+
+          <div class="cards" id="cards">
+            <!-- 01 -->
+            <div class="card" style="--i:0;--tilt:-1.2deg" role="button" tabindex="0" aria-expanded="false" aria-label="Модуль 01. Проекты и дедлайны. Открыть пожелание" data-index="0">
+              <div class="card__inner">
+                <div class="card__face card__face--front">
+              <svg class="card__ornament" viewBox="0 0 160 70" aria-hidden="true"><use href="#bow-pine"/></svg>
+                  <svg class="card__watermark" viewBox="0 0 120 120" aria-hidden="true"><use href="#snowflake"/></svg>
+                  <span class="card__num">Модуль 01</span>
+                  <span class="card__ghost" aria-hidden="true">01</span>
+                  <span class="card__icon" aria-hidden="true">🎯</span>
+                  <h3 class="card__title">Проекты и дедлайны</h3>
+                  <p class="card__sub">Модуль про сроки и результаты</p>
+                  <span class="card__hint">Открыть пожелание <span aria-hidden="true">→</span></span>
+                </div>
+                <div class="card__face card__face--back" aria-hidden="true">
+                <svg class="card__ornament" viewBox="0 0 160 70" aria-hidden="true"><use href="#bow-pine"/></svg>
+                  <svg class="card__watermark" viewBox="0 0 120 120" aria-hidden="true"><use href="#snowflake"/></svg>
+                  <div class="card__wishbody"><span class="card__quote" aria-hidden="true">“</span>
+                  <p class="card__wish">Пусть проекты закрываются строго вовремя, а премии приходят неожиданно!</p></div>
+                  <button class="card__thanks" type="button" tabindex="-1">Спасибо <span aria-hidden="true">❤</span></button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 02 -->
+            <div class="card" style="--i:1;--tilt:0.9deg" role="button" tabindex="0" aria-expanded="false" aria-label="Модуль 02. Карьера и рост. Открыть пожелание" data-index="1">
+              <div class="card__inner">
+                <div class="card__face card__face--front">
+              <svg class="card__ornament" viewBox="0 0 160 70" aria-hidden="true"><use href="#bow-pine"/></svg>
+                  <svg class="card__watermark" viewBox="0 0 120 120" aria-hidden="true"><use href="#snowflake"/></svg>
+                  <span class="card__num">Модуль 02</span>
+                  <span class="card__ghost" aria-hidden="true">02</span>
+                  <span class="card__icon" aria-hidden="true">🚀</span>
+                  <h3 class="card__title">Карьера и рост</h3>
+                  <p class="card__sub">Модуль про развитие</p>
+                  <span class="card__hint">Открыть пожелание <span aria-hidden="true">→</span></span>
+                </div>
+                <div class="card__face card__face--back" aria-hidden="true">
+                <svg class="card__ornament" viewBox="0 0 160 70" aria-hidden="true"><use href="#bow-pine"/></svg>
+                  <svg class="card__watermark" viewBox="0 0 120 120" aria-hidden="true"><use href="#snowflake"/></svg>
+                  <div class="card__wishbody"><span class="card__quote" aria-hidden="true">“</span>
+                  <p class="card__wish">Пусть карьерный рост идёт в ногу с интересными вызовами и достойной оплатой труда.</p></div>
+                  <button class="card__thanks" type="button" tabindex="-1">Спасибо <span aria-hidden="true">❤</span></button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 03 -->
+            <div class="card" style="--i:2;--tilt:-0.7deg" role="button" tabindex="0" aria-expanded="false" aria-label="Модуль 03. Коммуникация. Открыть пожелание" data-index="2">
+              <div class="card__inner">
+                <div class="card__face card__face--front">
+              <svg class="card__ornament" viewBox="0 0 160 70" aria-hidden="true"><use href="#bow-pine"/></svg>
+                  <svg class="card__watermark" viewBox="0 0 120 120" aria-hidden="true"><use href="#snowflake"/></svg>
+                  <span class="card__num">Модуль 03</span>
+                  <span class="card__ghost" aria-hidden="true">03</span>
+                  <span class="card__icon" aria-hidden="true">💬</span>
+                  <h3 class="card__title">Коммуникация</h3>
+                  <p class="card__sub">Модуль про людей и слова</p>
+                  <span class="card__hint">Открыть пожелание <span aria-hidden="true">→</span></span>
+                </div>
+                <div class="card__face card__face--back" aria-hidden="true">
+                <svg class="card__ornament" viewBox="0 0 160 70" aria-hidden="true"><use href="#bow-pine"/></svg>
+                  <svg class="card__watermark" viewBox="0 0 120 120" aria-hidden="true"><use href="#snowflake"/></svg>
+                  <div class="card__wishbody"><span class="card__quote" aria-hidden="true">“</span>
+                  <p class="card__wish">Пусть созвоны будут короткими, а решения — быстрыми и верными.</p></div>
+                  <button class="card__thanks" type="button" tabindex="-1">Спасибо <span aria-hidden="true">❤</span></button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 04 -->
+            <div class="card" style="--i:3;--tilt:1.1deg" role="button" tabindex="0" aria-expanded="false" aria-label="Модуль 04. Комфорт и баланс. Открыть пожелание" data-index="3">
+              <div class="card__inner">
+                <div class="card__face card__face--front">
+              <svg class="card__ornament" viewBox="0 0 160 70" aria-hidden="true"><use href="#bow-pine"/></svg>
+                  <svg class="card__watermark" viewBox="0 0 120 120" aria-hidden="true"><use href="#snowflake"/></svg>
+                  <span class="card__num">Модуль 04</span>
+                  <span class="card__ghost" aria-hidden="true">04</span>
+                  <span class="card__icon" aria-hidden="true">☕</span>
+                  <h3 class="card__title">Комфорт и баланс</h3>
+                  <p class="card__sub">Модуль про заботу о себе</p>
+                  <span class="card__hint">Открыть пожелание <span aria-hidden="true">→</span></span>
+                </div>
+                <div class="card__face card__face--back" aria-hidden="true">
+                <svg class="card__ornament" viewBox="0 0 160 70" aria-hidden="true"><use href="#bow-pine"/></svg>
+                  <svg class="card__watermark" viewBox="0 0 120 120" aria-hidden="true"><use href="#snowflake"/></svg>
+                  <div class="card__wishbody"><span class="card__quote" aria-hidden="true">“</span>
+                  <p class="card__wish">Пусть продуктивность не приводит к выгоранию, а отпуск обходится без «ещё одного созвона».</p></div>
+                  <button class="card__thanks" type="button" tabindex="-1">Спасибо <span aria-hidden="true">❤</span></button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 05 -->
+            <div class="card" style="--i:4;--tilt:-0.9deg" role="button" tabindex="0" aria-expanded="false" aria-label="Модуль 05. Волшебство и удача. Открыть пожелание" data-index="4">
+              <div class="card__inner">
+                <div class="card__face card__face--front">
+              <svg class="card__ornament" viewBox="0 0 160 70" aria-hidden="true"><use href="#bow-pine"/></svg>
+                  <svg class="card__watermark" viewBox="0 0 120 120" aria-hidden="true"><use href="#snowflake"/></svg>
+                  <span class="card__num">Модуль 05</span>
+                  <span class="card__ghost" aria-hidden="true">05</span>
+                  <span class="card__icon" aria-hidden="true">🍀</span>
+                  <h3 class="card__title">Волшебство и удача</h3>
+                  <p class="card__sub">Модуль про чудеса</p>
+                  <span class="card__hint">Открыть пожелание <span aria-hidden="true">→</span></span>
+                </div>
+                <div class="card__face card__face--back" aria-hidden="true">
+                <svg class="card__ornament" viewBox="0 0 160 70" aria-hidden="true"><use href="#bow-pine"/></svg>
+                  <svg class="card__watermark" viewBox="0 0 120 120" aria-hidden="true"><use href="#snowflake"/></svg>
+                  <div class="card__wishbody"><span class="card__quote" aria-hidden="true">“</span>
+                  <p class="card__wish">Пусть все планы сбываются как по волшебству, а удача станет самым надёжным бизнес-партнёром!</p></div>
+                  <button class="card__thanks" type="button" tabindex="-1">Спасибо <span aria-hidden="true">❤</span></button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 06 -->
+            <div class="card" style="--i:5;--tilt:0.8deg" role="button" tabindex="0" aria-expanded="false" aria-label="Модуль 06. Результаты и гордость. Открыть пожелание" data-index="5">
+              <div class="card__inner">
+                <div class="card__face card__face--front">
+              <svg class="card__ornament" viewBox="0 0 160 70" aria-hidden="true"><use href="#bow-pine"/></svg>
+                  <svg class="card__watermark" viewBox="0 0 120 120" aria-hidden="true"><use href="#snowflake"/></svg>
+                  <span class="card__num">Модуль 06</span>
+                  <span class="card__ghost" aria-hidden="true">06</span>
+                  <span class="card__icon" aria-hidden="true">🏆</span>
+                  <h3 class="card__title">Результаты и гордость</h3>
+                  <p class="card__sub">Финальный модуль</p>
+                  <span class="card__hint">Открыть пожелание <span aria-hidden="true">→</span></span>
+                </div>
+                <div class="card__face card__face--back" aria-hidden="true">
+                <svg class="card__ornament" viewBox="0 0 160 70" aria-hidden="true"><use href="#bow-pine"/></svg>
+                  <svg class="card__watermark" viewBox="0 0 120 120" aria-hidden="true"><use href="#snowflake"/></svg>
+                  <div class="card__wishbody"><span class="card__quote" aria-hidden="true">“</span>
+                  <p class="card__wish">Пусть будет побольше поводов для гордости за собственные результаты и достижения!</p></div>
+                  <button class="card__thanks" type="button" tabindex="-1">Спасибо <span aria-hidden="true">❤</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <footer class="credits credits--2" aria-label="Сделано с любовью для тех, кто учит">
+            Сделано с
+            <svg class="heart" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true">
+              <path d="M12 21s-7.4-4.7-9.4-9.1C1.1 8.3 3 4.9 6.3 4.3c2-.3 3.9.6 5.7 2.7 1.8-2.1 3.7-3 5.7-2.7 3.3.6 5.2 4 3.7 7.6C19.4 16.3 12 21 12 21Z" fill="currentColor"/>
+            </svg>
+            для тех, кто учит
+          </footer>
+        </div>
+      </section>
+
+      <!-- ================= ЭКРАН 3 ================= -->
+      <section class="slide slide--3" id="screen-3" aria-label="Финальный экран: курс пройден" aria-hidden="true" inert>
+        <div class="scene scene--3" aria-hidden="true">
+          <div class="final-bg">
+            <img class="final-bg__img" id="final-art" src="assets/hero-4.jpg" width="2560" height="1280" alt="" draggable="false" />
+          </div>
+          <div class="final-frost"></div>
+          <div class="final-veil"></div>
+          <div class="final-glow"></div>
+          <div class="mist"></div>
+
+          <div class="bokeh" id="bokeh-3"></div>
+          <div class="twinkle" id="twinkle-3"></div>
+          <canvas class="snow" id="snow-3"></canvas>
+          <div class="vignette"></div>
+          <div class="grain"></div>
+        </div>
+
+        <div class="content content--3">
+          <div class="final-card">
+            <div class="final-card__seal" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><use href="#star"/></svg>
+            </div>
+            <p class="final-card__eyebrow">Финальное пожелание</p>
+            <h2 class="final-card__title" id="final-heading" tabindex="-1">Курс пройден</h2>
+            <p class="final-card__text">
+              Все шесть модулей открыты — пожелания прочитаны, и&nbsp;теперь их&nbsp;очередь сбываться.
+            </p>
+            <p class="final-card__text">
+              Пусть проекты закрываются вовремя, дедлайны переносятся только в&nbsp;выгодную сторону,
+              а работа приносит радость.
+            </p>
+            <p class="final-card__text">
+              Пусть рядом будут понимающие коллеги, короткие созвоны и&nbsp;горячий кофе.
+              Пусть будет больше поводов для гордости — и&nbsp;за себя, и&nbsp;за тех, кого вы&nbsp;научили.
+            </p>
+            <p class="final-card__text final-card__text--strong">
+              С Новым годом!<br>Счастья, тепла и сил на всё, что задумали.
+            </p>
+            <p class="final-card__sign">— ваша команда <span aria-hidden="true">🎄</span></p>
+
+            <div class="final-card__actions">
+              <button class="cta cta--restart" id="restart" type="button">Пройти курс заново</button>
+              <button class="ghost-btn" id="to-modules" type="button">Вернуться к модулям</button>
+            </div>
+          </div>
+
+          <footer class="credits credits--3" aria-label="Сделано с любовью для тех, кто учит">
+            Сделано с
+            <svg class="heart" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true">
+              <path d="M12 21s-7.4-4.7-9.4-9.1C1.1 8.3 3 4.9 6.3 4.3c2-.3 3.9.6 5.7 2.7 1.8-2.1 3.7-3 5.7-2.7 3.3.6 5.2 4 3.7 7.6C19.4 16.3 12 21 12 21Z" fill="currentColor"/>
+            </svg>
+            для тех, кто учит
+          </footer>
+        </div>
+
+        <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+      </section>
+
+    </div>
+  </main>
+
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="bow-red" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#F06A5E"/>
+        <stop offset="0.45" stop-color="#D9453A"/>
+        <stop offset="1" stop-color="#A92B26"/>
+      </linearGradient>
+      <linearGradient id="bow-light" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#FFFFFF" stop-opacity=".55"/>
+        <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+      </linearGradient>
+
+      <symbol id="bow" viewBox="0 0 80 52">
+        <path d="M39 22C28 5 10 2 6 14c-4 12 12 20 33 14Z" fill="url(#bow-red)"/>
+        <path d="M41 22C52 5 70 2 74 14c4 12-12 20-33 14Z" fill="url(#bow-red)"/>
+        <path d="M39 23C28 7 12 5 9 15c-3 9 11 15 30 11Z" fill="url(#bow-light)"/>
+        <path d="M41 23C52 7 68 5 71 15c3 9-11 15-30 11Z" fill="url(#bow-light)"/>
+        <path d="M37 27 24 48l10-3 8-13Z" fill="url(#bow-red)"/>
+        <path d="M43 27 56 48l-10-3-8-13Z" fill="url(#bow-red)"/>
+        <rect x="34" y="19" width="12" height="12" rx="5" fill="#C23A31"/>
+        <ellipse cx="37.5" cy="21.5" rx="3" ry="1.5" fill="#fff" opacity=".35"/>
+      </symbol>
+
+      <symbol id="pine" viewBox="0 0 120 56">
+        <path d="M4 50C36 40 72 26 116 8" fill="none" stroke="#24513C" stroke-width="2.2" stroke-linecap="round"/>
+        <g fill="#2E6249">
+          <path d="M18 44 6 37 16 38Z"/>
+          <path d="M18 44 28 34 20 41Z"/>
+          <path d="M30 39 18 31 28 33Z"/>
+          <path d="M30 39 40 29 32 36Z"/>
+          <path d="M42 34 30 26 40 28Z"/>
+          <path d="M42 34 52 24 44 31Z"/>
+          <path d="M54 29 42 21 52 23Z"/>
+          <path d="M54 29 64 19 56 26Z"/>
+          <path d="M66 24 54 16 64 18Z"/>
+          <path d="M66 24 76 14 68 21Z"/>
+          <path d="M78 19 66 11 76 13Z"/>
+          <path d="M78 19 88 9 80 16Z"/>
+          <path d="M90 14 78 6 88 8Z"/>
+          <path d="M90 14 100 4 92 11Z"/>
+          <path d="M102 10 90 2 100 4Z"/>
+          <path d="M102 10 112 2 104 8Z"/>
+        </g>
+        <g fill="#B93A30">
+          <circle cx="33" cy="37" r="3"/>
+          <circle cx="61" cy="26" r="2.7"/>
+          <circle cx="87" cy="15" r="2.4"/>
+        </g>
+      </symbol>
+
+            <symbol id="garland" viewBox="0 0 320 64">
+        <path d="M4 16Q160 66 316 16" fill="none" stroke="#2A5B43" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M14 19l-6-6M14 19l6-7M14 19l7-2M24 20l-8-7M24 20l8-8M24 20l9-3M24 20l-8 3M38 23l-6-6M38 23l6-6M38 23l7-2M52 26l-8-7M52 26l8-8M52 26l9-3M52 26l-8 3M66 29l-6-6M66 29l6-6M66 29l7-2M80 31l-8-7M80 31l8-8M80 31l9-3M80 31l-8 3M94 34l-6-6M94 34l6-6M94 34l7-2M108 36l-8-7M108 36l8-8M108 36l9-3M108 36l-8 3M122 38l-6-6M122 38l6-6M122 38l7-2M136 39l-8-7M136 39l8-8M136 39l9-3M136 39l-8 3M150 40l-6-6M150 40l6-6M150 40l7-2M164 41l-8-7M164 41l8-8M164 41l9-3M164 41l-8 3M178 41l-6-6M178 41l6-6M178 41l7-2M192 40l-8-7M192 40l8-8M192 40l9-3M192 40l-8 3M206 39l-6-6M206 39l6-6M206 39l7-2M220 36l-8-7M220 36l8-8M220 36l9-3M220 36l-8 3M234 34l-6-6M234 34l6-6M234 34l7-2M248 31l-8-7M248 31l8-8M248 31l9-3M248 31l-8 3M262 28l-6-6M262 28l6-6M262 28l7-2M276 25l-8-7M276 25l8-8M276 25l9-3M276 25l-8 3M290 22l-6-6M290 22l6-6M290 22l7-2M304 19l-8-7M304 19l8-8M304 19l9-3M304 19l-8 3" stroke="#2A5B43" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+        <g fill="#B93A30">
+          <circle cx="64" cy="29" r="3"/>
+          <circle cx="130" cy="39" r="3.1"/>
+          <circle cx="196" cy="40" r="3"/>
+          <circle cx="262" cy="28" r="2.8"/>
+        </g>
+        <g fill="#F5C93D">
+          <circle cx="20" cy="18" r="3.3"/>
+          <circle cx="88" cy="33" r="3.3"/>
+          <circle cx="156" cy="42" r="3.5"/>
+          <circle cx="224" cy="35" r="3.3"/>
+          <circle cx="292" cy="20" r="3.3"/>
+        </g>
+        <g fill="#FFF6D6">
+          <circle cx="18.8" cy="16.8" r="1.1"/>
+          <circle cx="86.8" cy="31.8" r="1.1"/>
+          <circle cx="154.8" cy="40.8" r="1.2"/>
+          <circle cx="222.8" cy="33.8" r="1.1"/>
+          <circle cx="290.8" cy="18.8" r="1.1"/>
+        </g>
+      </symbol>
+
+      <symbol id="bow-pine" viewBox="0 0 160 70">
+        <g stroke="#2A5B43" stroke-width="1.7" stroke-linecap="round" fill="none">
+          <path d="M80 40C64 34 42 26 12 22"/>
+          <path d="M80 40C96 34 118 26 148 22"/>
+        </g>
+        <g fill="#2E6249">
+          <path d="M66 36 52 31 62 39Z"/>
+          <path d="M66 36 54 42 64 34Z"/>
+          <path d="M50 30 36 25 46 33Z"/>
+          <path d="M50 30 38 36 48 28Z"/>
+          <path d="M34 26 20 21 30 29Z"/>
+          <path d="M34 26 22 32 32 24Z"/>
+          <path d="M18 23 8 19 14 26Z"/>
+          <path d="M18 23 10 28 18 21Z"/>
+          <path d="M94 36 108 31 98 39Z"/>
+          <path d="M94 36 106 42 96 34Z"/>
+          <path d="M110 30 124 25 114 33Z"/>
+          <path d="M110 30 122 36 112 28Z"/>
+          <path d="M126 26 140 21 130 29Z"/>
+          <path d="M126 26 138 32 128 24Z"/>
+          <path d="M142 23 152 19 146 26Z"/>
+          <path d="M142 23 150 28 142 21Z"/>
+        </g>
+        <g fill="#B93A30">
+          <circle cx="38" cy="28" r="3"/>
+          <circle cx="60" cy="34" r="2.6"/>
+          <circle cx="122" cy="28" r="3"/>
+          <circle cx="100" cy="34" r="2.6"/>
+        </g>
+        <g fill="#D94A3D">
+          <path d="M80 40C60 24 40 28 36 38 32 48 56 50 80 44Z"/>
+          <path d="M80 40C100 24 120 28 124 38 128 48 104 50 80 44Z"/>
+          <path d="M78 44C70 54 62 60 54 64L62 52C68 48 74 46 78 44Z"/>
+          <path d="M82 44C90 54 98 60 106 64L98 52C92 48 86 46 82 44Z"/>
+        </g>
+        <g fill="#B3372D">
+          <path d="M76 40C62 30 50 31 46 37 43 43 58 45 76 41Z"/>
+          <path d="M84 40C98 30 110 31 114 37 117 43 102 45 84 41Z"/>
+          <path d="M77 45 66 56 62 52 72 44Z"/>
+          <path d="M83 45 94 56 98 52 88 44Z"/>
+        </g>
+        <g fill="#F07A6E">
+          <path d="M48 33C56 28 68 29 76 35 66 37 54 38 48 33Z"/>
+          <path d="M112 33C104 28 92 29 84 35 94 37 106 38 112 33Z"/>
+          <path d="M66 35C72 32 78 33 80 36 74 38 68 37 66 35Z"/>
+        </g>
+        <rect x="72" y="34" width="16" height="14" rx="4" fill="#E8564A"/>
+        <path d="M74 36C78 33 82 33 86 36" stroke="#FFB3A6" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+      </symbol>
+
+      <symbol id="snowflake" viewBox="0 0 120 120">
+        <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M60 10V110M16 35L104 85M104 35L16 85"/>
+          <path d="M60 24 51 33M60 24 69 33M60 96 51 87M60 96 69 87"/>
+          <path d="M28 42 25 53M28 42 39 45M92 78 95 67M92 78 81 75"/>
+          <path d="M92 42 95 53M92 42 81 45M28 78 25 67M28 78 39 75"/>
+        </g>
+      </symbol>
+
+      <symbol id="star" viewBox="0 0 24 24">
+        <path d="M12 2.2l2.95 6.2 6.75.83-4.99 4.64 1.31 6.7L12 17.4l-6.02 3.17 1.31-6.7L2.3 9.23l6.75-.83L12 2.2z"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <script src="script.js"></script>
+</body>
+</html>
