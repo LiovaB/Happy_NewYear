@@ -39,6 +39,10 @@
       }
     });
 
+    if (window.matchMedia("(max-width: 1024px)").matches) {
+      window.scrollTo(0, 0);
+    }
+
     if (index === 2) {
       requestAnimationFrame(() => {
         resizeConfetti();
