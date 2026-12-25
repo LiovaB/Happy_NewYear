@@ -18,7 +18,10 @@
         <div class="scene scene--1" aria-hidden="true">
           <div class="hero" id="hero">
             <div class="hero__art" id="hero-art">
-              <img class="hero__img" src="assets/hero-4.jpg" width="2560" height="1280" alt="" draggable="false" />
+              <picture>
+                <source media="(max-width: 640px)" srcset="assets/hero-mobile.jpg" />
+                <img class="hero__img" src="assets/hero-4.jpg" width="2560" height="1280" alt="" draggable="false" />
+              </picture>
             </div>
           </div>
 
