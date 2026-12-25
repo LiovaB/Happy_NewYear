@@ -2584,3 +2584,23 @@ body {
   .ghost-btn { width: 100%; }
 }
 /* ===== /MOBILE-FIX ===== */
+
+/* лёгкий фон второго и третьего экранов на телефонах: без тяжёлой фотографии и блюра */
+@media (max-width: 640px) {
+  .slide--2 {
+    background:
+      radial-gradient(120% 90% at 72% 0%, #f6fbff 0%, #e3f1fd 42%, #cfe4f8 100%);
+  }
+
+  .slide--3 {
+    background:
+      radial-gradient(120% 100% at 60% 10%, #f4faff 0%, #e0effc 48%, #c9e1f6 100%);
+  }
+
+  .scene--2 .course-bg,
+  .scene--2 .course-frost,
+  .scene--3 .final-bg,
+  .scene--3 .final-frost {
+    display: none;
+  }
+}
