@@ -2139,6 +2139,136 @@ body {
   width: 29%;
   font-size: calc(var(--u) * 1.1);
 }
+/* ================= МОБИЛЬНАЯ ВЕРСИЯ ================= */
+@media (max-width: 768px) {
+
+  /* 1. Колода перестаёт быть фиксированной 16:9 */
+  .deck {
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    overflow: visible;
+  }
+
+  /* 2. Слайды идут вертикально, показываем только активный */
+  .slide {
+    position: relative;
+    inset: auto;
+    display: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  .slide.is-active {
+    display: block;
+  }
+
+  /* 3. Контент выстраивается в обычный поток */
+  .content {
+    position: relative;
+    inset: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 1.5rem 1.25rem;
+  }
+
+  /* Снимаем абсолютное позиционирование у дочерних блоков */
+  .content > * {
+    position: static !important;
+    width: 100% !important;
+    max-width: 100%;
+    left: auto !important;
+    top: auto !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  /* 4. Первый экран: текст читаемый, без обрезки */
+  .title--1 {
+    font-size: clamp(2rem, 8vw, 3rem);
+    white-space: normal;
+    line-height: 1.1;
+  }
+  .lead--1 {
+    font-size: clamp(1rem, 4vw, 1.15rem);
+    white-space: normal;
+    line-height: 1.5;
+  }
+  .kicker--1 {
+    font-size: 0.9rem;
+  }
+
+  /* 5. Второй экран: левая часть и прогресс */
+  .course-title {
+    font-size: clamp(2rem, 7vw, 2.5rem);
+    white-space: normal;
+  }
+  .course-lead {
+    font-size: clamp(0.95rem, 3.5vw, 1.1rem);
+    line-height: 1.5;
+  }
+  .progress {
+    padding: 1rem;
+    border-radius: 1rem;
+  }
+  .progress__label {
+    font-size: 0.8rem;
+  }
+  .progress__count {
+    font-size: 0.9rem;
+  }
+  .progress__track {
+    height: 0.5rem;
+  }
+  .progress__stars {
+    gap: 0.4rem;
+    margin-top: 0.5rem;
+  }
+  .progress__star {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+
+  /* 6. Карточки: меньше колонок, больше воздуха */
+  .cards {
+    grid-template-columns: repeat(2, 1fr);   /* планшет */
+    grid-template-rows: auto;
+    gap: 1rem;
+  }
+
+  .card__title {
+    font-size: clamp(1rem, 4vw, 1.2rem);
+  }
+  .card__sub,
+  .card__hint {
+    font-size: clamp(0.8rem, 3vw, 0.9rem);
+  }
+
+  /* 7. Герой-картинка: не режем по краям */
+  .scene--1 .hero__img {
+    object-fit: contain;   /* или cover, если картинка адаптирована под портрет */
+    object-position: center;
+  }
+
+  /* 8. Разрешаем вертикальный скролл */
+  body,
+  .viewport {
+    overflow: auto;
+    height: auto;
+    min-height: 100vh;
+  }
+  .viewport {
+    display: block;
+  }
+}
+
+/* Узкие телефоны: одна колонка карточек */
+@media (max-width: 600px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
 
 /* текст карточки: лицо и оборот одинакового размера */
 .card__title { font-size: calc(var(--u) * 1.1); }
